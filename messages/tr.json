@@ -62,7 +62,7 @@
   },
   "home": {
     "metaTitle": "Speedcubing Türkiye",
-    "metaDescription": "Speedcubing Türkiye: Türkiye'deki WCA yarışmalarının takvimi, Türkiye ve il sıralamaları, ilk yarışma rehberi ve ücretsiz üyelik.",
+    "metaDescription": "Speedcubing Türkiye, WCA'nın tanıdığı Türkiye Bölgesel Organizasyonu: WCA yarışma takvimi, Türkiye ve il sıralamaları, ilk yarışma rehberi ve ücretsiz üyelik.",
     "nextCompetition": "Sıradaki yarışma",
     "competitionPage": "Yarışma sayfası",
     "carousel": {
@@ -425,7 +425,7 @@
     "auditBoardTitle": "Denetim Kurulu",
     "boardUpdated": "Liste güncelleme tarihi: {date}",
     "boardEmpty": "Yönetim listesi yakında burada.",
-    "wcaDisclaimer": "Bu site World Cube Association'ın resmi sitesi değildir. Kayıt, sonuç ve sıralamalar WCA'da tutulur."
+    "wcaDisclaimer": "Speedcubing Türkiye, World Cube Association tarafından tanınan Türkiye Bölgesel Organizasyonudur. Bu site WCA'nın resmi sitesi değildir; kayıt, sonuç ve sıralamalar WCA'da tutulur."
   },
   "confirm": {
     "membershipTitle": "Üyeliğini onayla",

@@ -28,6 +28,8 @@ const jsonLd = {
       logo: `${site.url}/apple-icon.png`,
       email: site.contactEmail,
       sameAs: activeChannels().map(([key]) => site.channels[key]),
+      // recognised as the WCA's Regional Organization for Türkiye on 2026-11-30
+      memberOf: { '@type': 'Organization', name: 'World Cube Association', url: 'https://www.worldcubeassociation.org/' },
     },
   ],
 }

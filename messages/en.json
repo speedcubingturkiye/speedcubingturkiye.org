@@ -62,7 +62,7 @@
   },
   "home": {
     "metaTitle": "Speedcubing Türkiye",
-    "metaDescription": "Speedcubing Türkiye: the calendar of WCA competitions in Türkiye, national and province rankings, a first-competition guide and free membership.",
+    "metaDescription": "Speedcubing Türkiye, the WCA-recognised Regional Organization for Türkiye: the WCA competition calendar, national and province rankings, a first-competition guide and free membership.",
     "nextCompetition": "Next competition",
     "competitionPage": "Competition page",
     "carousel": {
@@ -425,7 +425,7 @@
     "auditBoardTitle": "Audit Board",
     "boardUpdated": "List updated: {date}",
     "boardEmpty": "The board list will appear here soon.",
-    "wcaDisclaimer": "This is not the official website of the World Cube Association. Registration, results and rankings live on the WCA."
+    "wcaDisclaimer": "Speedcubing Türkiye is the Regional Organization for Türkiye recognised by the World Cube Association. This is not the WCA's official website; registration, results and rankings live on the WCA."
   },
   "confirm": {
     "membershipTitle": "Confirm your membership",
