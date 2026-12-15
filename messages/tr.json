@@ -44,6 +44,7 @@
     "faq": "SSS",
     "forParents": "Ebeveynler için",
     "about": "Hakkımızda",
+    "delegates": "Delegeler",
     "documents": "Belgeler",
     "safeguarding": "Güvenli ortam",
     "filmingNotice": "Görüntü bildirimi",
@@ -401,6 +402,15 @@
     "channels": "Kanallar",
     "dataController": "Veri sorumlusu",
     "rights": "© {year} Speedcubing Türkiye"
+  },
+  "delegates": {
+    "description": "Türkiye’de görev yapan WCA delegeleriyle tanış.",
+    "source": "Kaynak: World Cube Association",
+    "trainee_delegate": "Stajyer WCA Delegesi",
+    "junior_delegate": "WCA Junior Delegesi",
+    "delegate": "WCA Delegesi",
+    "regional_delegate": "WCA Bölge Delegesi",
+    "senior_delegate": "WCA Kıdemli Delegesi"
   },
   "legal": {
     "privacyTitle": "Kişisel Verilerin Korunması Hakkında Aydınlatma Metni",

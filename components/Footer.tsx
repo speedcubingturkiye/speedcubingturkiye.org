@@ -39,6 +39,7 @@ export async function Footer() {
       title: t('organization'),
       links: [
         ['/hakkimizda', nav('about')],
+        ['/delegeler', nav('delegates')],
         ['/belgeler', nav('documents')],
         ['/guvenli-ortam', nav('safeguarding')],
       ],

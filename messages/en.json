@@ -44,6 +44,7 @@
     "faq": "FAQ",
     "forParents": "For parents",
     "about": "About us",
+    "delegates": "Delegates",
     "documents": "Documents",
     "safeguarding": "Safeguarding",
     "filmingNotice": "Filming notice",
@@ -401,6 +402,15 @@
     "channels": "Channels",
     "dataController": "Data controller",
     "rights": "© {year} Speedcubing Türkiye"
+  },
+  "delegates": {
+    "description": "Meet the WCA delegates in Türkiye.",
+    "source": "Source: World Cube Association",
+    "trainee_delegate": "WCA Trainee Delegate",
+    "junior_delegate": "WCA Junior Delegate",
+    "delegate": "WCA Delegate",
+    "regional_delegate": "WCA Regional Delegate",
+    "senior_delegate": "WCA Senior Delegate"
   },
   "legal": {
     "privacyTitle": "Privacy Notice (KVKK)",

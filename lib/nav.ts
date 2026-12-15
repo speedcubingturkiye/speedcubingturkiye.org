@@ -13,6 +13,7 @@ export const COMPETITIONS_NAV = [
 /** The organization pages, at flat URLs, with their nav label keys, in tab order (lib/section-nav.ts, the header's dropdown). */
 export const ORG_NAV = [
   { href: '/hakkimizda', key: 'about' },
+  { href: '/delegeler', key: 'delegates' },
   { href: '/belgeler', key: 'documents' },
   { href: '/guvenli-ortam', key: 'safeguarding' },
   { href: '/goruntu-bildirimi', key: 'filmingNotice' },

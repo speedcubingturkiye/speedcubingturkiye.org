@@ -5,6 +5,9 @@ import createNextIntlPlugin from 'next-intl/plugin'
 const nextConfig: NextConfig = {
   // X-Powered-By: Next.js tells a visitor nothing they need (2026-10-22)
   poweredByHeader: false,
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: 'avatars.worldcubeassociation.org', port: '', pathname: '/**', search: '' }],
+  },
   // lib/wca/rankings.ts reads data/rankings with fs at request time; tracing cannot see those paths by itself.
   outputFileTracingIncludes: {
     '/\\[locale\\]/siralamalar': ['./data/rankings/**/*'],

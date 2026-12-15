@@ -18,6 +18,7 @@ const STATIC = [
   '/yarismalar/ebeveynler-icin',
   '/haberler',
   '/hakkimizda',
+  '/delegeler',
   '/belgeler',
   '/guvenli-ortam',
   '/goruntu-bildirimi',
