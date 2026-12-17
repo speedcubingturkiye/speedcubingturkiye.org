@@ -1,6 +1,7 @@
 // lib/wca/competitions.ts
 import { WCA_BASE, mapLimit, wcaFetch, wcaFetchWithHeaders } from './client'
 import { DEMO_BASE, demoCompetition, isDemo } from './demo'
+import { isPublishedCompetition } from './publication'
 import { WCA_ID_RE, isOngoing, todayIstanbul } from './status'
 import type { CompetitionDetail, CompetitionListItem, UpcomingCompetition, WcaPerson, WcaTab } from './types'
 
@@ -53,14 +54,14 @@ function nextPath(link: string | null): string | null {
   return m ? m[1].replace(WCA_BASE, '') : null
 }
 
-/** All non-cancelled TR competitions, newest first. Follows Link rel="next" (2 pages today). [] when a page is null (build-time failure). */
+/** Published, non-cancelled TR competitions, newest first. [] when a page is null (build-time failure). */
 export async function getCompetitions(): Promise<CompetitionListItem[]> {
   const all: CompetitionListItem[] = []
   let path: string | null = LIST_PATH
   for (let page = 0; path && page < MAX_PAGES; page++) {
     const res = await wcaFetchWithHeaders<CompetitionListItem[]>(path, 3600)
     if (!res) return []
-    all.push(...res.data.map(toListItem))
+    all.push(...res.data.filter(isPublishedCompetition).map(toListItem))
     path = nextPath(res.link)
   }
   return all.sort((a, b) => b.start_date.localeCompare(a.start_date))
@@ -71,7 +72,7 @@ export async function getCompetition(id: string): Promise<CompetitionDetail | nu
   // Under next dev, the sample pages (lib/wca/demo.ts) are the base competition with other dates and spots
   const demo = isDemo(id)
   const raw = await wcaFetch<CompetitionDetail>(`/api/v0/competitions/${demo ? DEMO_BASE : id}`, 900)
-  if (!raw) return null
+  if (!raw || !isPublishedCompetition(raw)) return null
   return demo ? demoCompetition(id, toDetail(raw)) : toDetail(raw)
 }
 

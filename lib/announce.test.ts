@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { serialize } from 'next-mdx-remote/serialize'
 import remarkGfm from 'remark-gfm'
 import { announceNew, renderAnnouncement, renderAnnouncementMail } from '@/lib/announce'
@@ -110,6 +110,10 @@ describe('announceNew', () => {
   const other = { ...comp, id: 'OtherTurkey2026' }
   const dir = (id: string) => `content/news/yarisma-${id.toLowerCase()}`
 
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
   beforeEach(() => {
     vi.resetAllMocks()
     vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -124,6 +128,20 @@ describe('announceNew', () => {
     vi.mocked(fileExists).mockResolvedValue(false)
     expect(await announceNew({ dry: false })).toEqual({ announced: [other.id], skipped: 0, failed: ['../Evil2026'], wcaUnavailable: false })
     expect(vi.mocked(fileExists).mock.calls.map(([p]) => p)).toEqual([`${dir(other.id)}/index.yaml`])
+    expect(commitFiles).toHaveBeenCalledTimes(1)
+    expect(mailSubscribers).toHaveBeenCalledTimes(1)
+  })
+
+  it('only touches Git and mails subscribers for a matching new competition', async () => {
+    vi.stubEnv('WCA_ORGANIZATION_ID', '42')
+    const announced_at = '2027-01-01T00:00:00Z'
+    vi.mocked(wcaFetch).mockResolvedValue([
+      { ...comp, announced_at },
+      { ...other, announced_at, organizers: [{ id: 42, name: 'Club', wca_id: null }] },
+    ])
+    vi.mocked(fileExists).mockResolvedValue(false)
+    expect(await announceNew({ dry: false })).toMatchObject({ announced: [other.id], skipped: 1, failed: [] })
+    expect(fileExists).toHaveBeenCalledExactlyOnceWith(`${dir(other.id)}/index.yaml`)
     expect(commitFiles).toHaveBeenCalledTimes(1)
     expect(mailSubscribers).toHaveBeenCalledTimes(1)
   })

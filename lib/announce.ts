@@ -2,6 +2,7 @@ import type { Locale } from '@/i18n/routing'
 import type { CompetitionListItem } from '@/lib/wca/types'
 import { wcaFetch } from '@/lib/wca/client'
 import { displayCity } from '@/lib/wca/city'
+import { isPublishedCompetition } from '@/lib/wca/publication'
 import { WCA_ID_RE, todayIstanbul } from '@/lib/wca/status'
 import { formatDateRange, formatDateTime } from '@/lib/wca/format'
 import { commitFiles, fileExists } from '@/lib/github'
@@ -129,6 +130,10 @@ export async function announceNew({ dry }: { dry: boolean }): Promise<AnnounceRe
       // JSON.stringify, not the raw id: this value is untrusted, and CR/LF in it could forge log lines.
       console.error('announce: refusing competition id', JSON.stringify(comp.id))
       failed.push(comp.id)
+      continue
+    }
+    if (!isPublishedCompetition(comp)) {
+      skipped++
       continue
     }
     try {

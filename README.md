@@ -17,7 +17,7 @@
 - Yarışma takvimi ve her yarışmanın kendi sayfası: kayıt durumu, kontenjan, yer, WCA Live bağlantısı
 - 17 etkinlikte Türkiye sıralamaları, her sabah güncellenir. Üyeler isterse il sıralamasına da katılır.
 - İlk kez yarışacaklar ve veliler için rehberler, sık sorulan sorular
-- Haberler ve RSS. Türkiye'de yeni bir yarışma açılınca duyurusunu site kendisi yazar.
+- Haberler ve RSS. Takvime eklenen yeni yarışmaların duyurusunu site kendisi yazar.
 - E-posta bülteni
 - Üyelik ve üyelerin kendi bilgilerini yönettiği Hesabım sayfası, WCA hesabıyla giriş
 - Organizasyonun belgeleri, gönüllülük ve güvenli ortam sayfaları
@@ -196,6 +196,7 @@ Ortam değişkenlerinin tam listesi `.env.example`'da. Vercel'de `SAFEGUARDING_E
 | `MEMBERSHIP_SCRIPT_SECRET` | Betiğin Script Properties'teki `SECRET` değeriyle aynı, uzun ve rastgele bir değer |
 | `WCA_CLIENT_ID`, `WCA_CLIENT_SECRET` | WCA OAuth uygulamasının anahtarları (WCA'da `/oauth/applications`). Dönüş adresi `https://speedcubingturkiye.org/api/wca/donus`, kapsamlar `public email dob`. Tanımlı değilse sitedeki WCA düğmeleri görünmez. |
 | `CRON_SECRET` | `/api/cron/wca-check` rotasının anahtarı |
+| `WCA_ORGANIZATION_ID` | Organizasyon hesabının sayısal WCA kullanıcı kimliği (`organizers[].id`). Boşsa yeni yarışmalar yayımlanmaz. |
 | `GITHUB_TOKEN`, `GITHUB_REPO` | Cron'un haber commit'leyebilmesi için yalnız bu repoya yazabilen fine-grained token ve `owner/repo` |
 | `NEXT_PUBLIC_KEYSTATIC_REPO` | Panelin commit attığı repo (`owner/repo`) |
 | `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | Panelin GitHub App bağlantısı. Değerleri Keystatic'in kurulum sihirbazı verir. |
@@ -285,7 +286,7 @@ Abone olmak isteyen kişi SES'teki `bulten` listesine "onay bekliyor" olarak yaz
 
 Her mailin altında abonelikten çıkış linki var. Gmail ve Apple Mail'in kendi "Abonelikten çık" düğmesi de tek tıkla çıkarır. Linklerdeki bilgiler şifreli, e-posta adresi linkte görünmez.
 
-Türkiye'de yeni bir yarışma açılınca cron haberini commit'ler ve onaylı abonelere kendi dillerinde gönderir. Türkçe bir kopyası da info@'ya gelir.
+Takvime eklenen yeni yarışmalar için cron haberi commit'ler ve onaylı abonelere kendi dillerinde gönderir. Türkçe bir kopyası da info@'ya gelir.
 
 Elle bülten göndermek için paneldeki haberde "Bültenle gönder" kutusunu işaretleyip kaydet. Gerisini `.github/workflows/bulten.yml` yapar: sitenin o hâli yayına girene kadar bekler, sonra GitHub'daki `bulten` ortamında onay ister. Önizleme `/bulten/onizleme/<slug>` adresinde. Onay verilince bülten gider. Haber bu arada değiştiyse gönderim durur ve yeni hâli tekrar onaya düşer. Aynı haber iki kez gönderilmez ve günde en fazla bir bülten gider; gönderilenlerin kaydı `content/newsletter-log.json`'da. `BULTEN_KAPALI=1` gönderimi tamamen durdurur.
 
