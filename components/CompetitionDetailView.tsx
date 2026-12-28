@@ -10,7 +10,7 @@ import { displayCity } from '@/lib/wca/city'
 import { WCA_BASE } from '@/lib/wca/client'
 import { formatDateRange, formatDateTime, formatFee } from '@/lib/wca/format'
 import { parseLinks } from '@/lib/wca/markdown'
-import { EVENTS } from '@/lib/wca/records'
+import { eventName } from '@/lib/wca/records'
 import { registerAction, registrationStatus, spotsTaken, todayIstanbul } from '@/lib/wca/status'
 import type { CompetitionDetail, WcaPerson } from '@/lib/wca/types'
 
@@ -141,7 +141,7 @@ export function CompetitionDetailView({ comp, locale }: { comp: CompetitionDetai
         <div className="mt-3">
           <EventIcons eventIds={comp.event_ids} max={99} />
         </div>
-        <p className="mt-2 text-sm text-fg-2">{comp.event_ids.map((id) => EVENTS.find((e) => e.id === id)?.name[locale] ?? id).join(' · ')}</p>
+        <p className="mt-2 text-sm text-fg-2">{comp.event_ids.map((id) => eventName(id, locale)).join(' · ')}</p>
       </section>
 
       {/* 4. Venue */}

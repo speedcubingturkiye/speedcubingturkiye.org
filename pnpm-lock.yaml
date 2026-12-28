@@ -15,8 +15,8 @@ importers:
         specifier: ^3.1141.0
         version: 3.1141.0
       '@cubing/icons':
-        specifier: ^3.0.5
-        version: 3.0.5
+        specifier: ^3.1.0
+        version: 3.1.0
       '@keystar/ui':
         specifier: 0.10.0
         version: 0.10.0(next@16.3.6(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@24.13.6)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-aria@3.50.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react-stately@3.48.0(react@19.2.8))(react@19.2.8)
@@ -255,8 +255,9 @@ packages:
   '@braintree/sanitize-url@6.0.4':
     resolution: {integrity: sha512-s3jaWicZd0pkP0jf5ysyHUI/RE7MHos6qlToFcGWXVp+ykHOy77OUMrfbgJ9it2C5bow7OIQwYYaHjk9XlBQ2A==}
 
-  '@cubing/icons@3.0.5':
-    resolution: {integrity: sha512-LA3BW9vf012HSN1FyeKXuDnOOnMeUXDDaXfAn4V9l06BFeMaHWiQGFF1Zod22r24TG/imQVhl4env1+jpkDzAw==}
+  '@cubing/icons@3.1.0':
+    resolution: {integrity: sha512-rHyy/a0GWEUmOUw1Fr+e05aZn0KUGJnUcGlez2NVsVQRazSpR/Rv+dfcTEvSXVYvgHqEG8VvMT0JuT+tL1mXMQ==}
+    engines: {bun: '>=1.2.19', node: '>=22.3.0'}
 
   '@eloqnt/config@0.1.0':
     resolution: {integrity: sha512-SLR6ZSHxu6XdZtmOz3xRmC3gsY/sCzqtLMD1gxbW2I3XXPBbupwL5RZbkLU/NcZm74AKZrIUPfz3CtEJfxUKqQ==}
@@ -4028,7 +4029,7 @@ snapshots:
 
   '@braintree/sanitize-url@6.0.4': {}
 
-  '@cubing/icons@3.0.5': {}
+  '@cubing/icons@3.1.0': {}
 
   '@eloqnt/config@0.1.0': {}
 

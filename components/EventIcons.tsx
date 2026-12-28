@@ -1,6 +1,6 @@
 // components/EventIcons.tsx
 import { useLocale } from 'next-intl'
-import { EVENTS } from '@/lib/wca/records'
+import { eventName } from '@/lib/wca/records'
 
 /** @cubing/icons CSS font: <span class="cubing-icon event-333">. First `max` events + "+N". */
 export function EventIcons({ eventIds, max = 6 }: { eventIds: string[]; max?: number }) {
@@ -10,7 +10,7 @@ export function EventIcons({ eventIds, max = 6 }: { eventIds: string[]; max?: nu
   return (
     <ul className="flex flex-wrap items-center gap-1.5">
       {shown.map((id) => {
-        const name = EVENTS.find((e) => e.id === id)?.name[locale] ?? id
+        const name = eventName(id, locale)
         return (
           <li key={id}>
             <span className={`cubing-icon event-${id} text-xl leading-none`} role="img" aria-label={name} title={name} />

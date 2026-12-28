@@ -19,6 +19,12 @@ export const EVENTS: { id: string; name: { tr: string; en: string }; hasAverage:
   { id: '333mbf', name: { tr: '3x3x3 Çoklu Gözü Kapalı', en: '3x3x3 Multi-Blind' }, hasAverage: false },
 ]
 
+/** An event's name on a competition's pages. FTO can be held from 2027 but is not in EVENTS yet: that list also drives the
+ *  rankings, whose Sum of Ranks and Kinch pages need a data/rankings file for every event in it. */
+export function eventName(id: string, locale: 'tr' | 'en'): string {
+  return id === 'fto' ? 'FTO' : (EVENTS.find((e) => e.id === id)?.name[locale] ?? id)
+}
+
 /** 'en' for a name that is the same in both languages (Clock, Megaminx, Pyraminx, Skewb, Square-1): an English product
  *  name, which CSS uppercase must not dot on a Turkish page (MEGAMINX, not MEGAMİNX; R8). */
 export function eventNameLang(id: string): 'en' | undefined {
